@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="nl">	<!--Hiermee zetten we de taal van de webpagina naar Nederlands-->
+
+<head>
+<meta charset="UTF-8">								<!--Hierdoor worden alle letters en tekens correct weergegeven op de webpagina-->	
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  	<!--Hiermee zorgen we ervoor dat de webpagina de volledige breedte van het apparaat gebruikt-->
+<title>Outfit Generator</title> 	<!--Dit is de titel van de webpagina-->
+</head>
+
+<style>
+*{
+box-sizing: border-box;						/* Zorgt ervoor dat padding en borders meetellen binnen de opgegeven afmetingen*/
+margin: 0;	/*Haalt de standaard buitenmarges weg*/
+padding: 0;	/*Haalt de standaard binnenruimtes weg*/
+}
+
+body {
+font-family: "Bahnschrift", sans-serif;				/* Dit is het lettertype van de tekst op de webpagina*/
+}
+
+nav {								/* Hier begint de vormgeving van de navigatiebalk(menubalk)*/
+background-color: #e6d9cc;	
+padding: 15px;
+text-align: center;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+z-index: 1000;
+}
+
+nav button {							/* Dit geeft aan dat de instellingen gelden voor alle knoppen binnen de navigatiebalk */
+background: none;
+border: none;
+cursor: pointer;						/* Dit verandert de muisaanwijzer in een handje wanneer iemand over een knop beweegt */
+padding: 12px 25px;
+font-size: 18px;
+margin: 0 10px;
+font-weight: bold;
+transition: 0.3s;
+}
+
+nav button:hover {						/* Dit zorgt ervoor dat de instellingen gelden wanneer iemand met de muis over een knop in de navigatiebalk beweegt */
+color: #c4a688;
+}
+
+const knoppen = document.querySelectorAll("nav button");	//Dit zoekt alle knoppen binnen de navigatiebalk en slaat deze op onder de variabele 'knoppen'
+knop.addEventListener("click", function() {			//Voegt een 'klikgebeurtenis' toe aan de knoppen
+k.style.color = "";						//Herstelt de tekst naar de oorspronkelijke tekstkleur
+});
+knop.style.color = "#c4a688";					//Veranderd de kleur van de knoppen zodra ze worden aangeklikt
+});
+});
+
+.tabcontent {
+display: none;							/* Verbergt de inhoud van het tabblad, zodat deze niet zichtbaar is op de website */
+padding: 60px 40px;
+min-height: 80vh;
+}
+
+#Home { background-color: #eee6dd; }		/* Dit bepaalt de achtergrondkleur van de pagina home*/
+#Generator { background-color: #eee6dd; }	/* Dit bepaalt de achtergrondkleur van de pagina generator*/
+#Verlanglijst { background-color: #eee6dd; }	/* Dit bepaalt de achtergrondkleur van de pagina verlanglijst*/
+#Contact { background-color: #eee6dd; }		/* Dit bepaalt de achtergrondkleur van de pagina contact*/
+
+h2 {
+margin-bottom: 20px;
+}
+
+p {
+margin-bottom: 20px;
+line-height: 1.6;
+}
+
+.flex-section {					/* Dit selecteert alle elementen met de class 'flex-section' */
+display: flex;					/* Dit zet de elementen binnen deze sectie naast elkaar in een flexibele indeling */
+flex-wrap: wrap;				/* Dit zorgt ervoor dat elementen automatisch naar een volgende regel gaan als er niet genoeg ruimte is */
+gap: 20px;
+align-items: flex-start;
+margin-bottom: 40px;
+}
+
+.flex-section img {				 /*Dit selecteert alle afbeeldingen die binnen een element met de class 'flex-section' staan*/		
+width: 45%;
+max-width: 300px;
+border-radius: 10px;
+object-fit: cover;
+}
+
+.flex-section .text {
+width: 50%;
+min-width: 250px;
+}
+
+.hero {					/* Dit selecteert het HTML-element met de class 'hero' */
+height: 350px;
+background-image: url("https://rossittis.de/assets/img/materials/laminam-perlino-beige-keramik.webp?v=066347de9a");
+background-size: cover;			/* Dit zorgt ervoor dat de achtergrondafbeelding de volledige hero-sectie bedekt zonder vervorming*/
+background-position: center;		/* Dit zorgt ervoor dat de achtergrondafbeelding gecentreerd wordt*/
+display: flex;				/* Dit gebruikt flexbox om de inhoud binnen de hero-sectie flexibel te positioneren*/
+justify-content: center;		/* Dit plaatst alles horizontaal in het midden */
+align-items: center;			/* Dit plaatst alles verticaal in het midden */
+color: white;				/* Dit maakt de tekst wit*/
+text-align: center;			/* Dit zorgt ervoor dat de tekst gecentreerd is*/
+}
+
+.hero h1 {				/* Dit selecteert alle h1-koppen die binnen het element met de class 'hero' staan */
+    font-size: 60px;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px 40px;
+    border-radius: 10px;
+}
+</style>
+
+<body>
+<nav>
+<button onclick="openTab('Home', this)" class="active">Home</button>		<!-- Dit maakt een knop met de naam home en zorgt ervoor dat het wordt uitgevoerd zodra iemand er op klikt en class="active" zorgt ervoor dat home standaard als actieve knop wordt weergegeven -->
+<button onclick="openTab('Generator', this)">Generator</button>			<!-- Dit maakt een knop waarmee je naar het tabblad generator kan gaan, bij een klik wordt de functie openTab uitgevoerd met 'generator' en de aangeklikte knop -->
+<button onclick="openTab('Verlanglijst', this)">Verlanglijst</button>		<!-- Dit maakt een knop waarmee de bezoeker naar het tabblad verlanglijst kan gaan, bij een klik wordt de functie openTab uitgevoerd met 'verlanglijst' en de aangeklikte knop -->
+<button onclick="openTab('Contact', this)">Contact</button>			<!-- Dit maakt een knop waarmee de bezoeker naar het tabblad contact kan gaan, bij een klik wordt de functie openTab uitgevoerd met 'contact' en de aangeklikte knop -->
+</nav>
+
+<div class="hero">
+<h1>Outfit Generator</h1>		<!-- Maakt de hoofdtitel van de website aan-->
+</div>
+
+<style>
+#Home {
+background-color: #eee6dd;		/* Dit geeft de Home-pagina een beige achtergrondkleur */
+padding-top: 60px;          		/* Dit zorgt voor ruimte boven de tekst */
+padding-bottom: 80px;       		/* Dit zorgt voor extra ruimte onder de tekst */
+min-height: 100vh;          	 	/* Dit zorgt ervoor dat de pagina minimaal de volledige hoogte van het scherm heeft */
+padding: 60px 20px 80px;		/* 60px ruimte boven, 20px ruimte links en rechts en 80px ruimte onder */
+}
+
+#Home h1,
+#Home h2,
+#Home p {
+    max-width: 900px;
+    margin-left: auto;			/* Dit verdeelt de overgebleven ruimte automatisch aan de linkerkant, zodat de tekst in het midden staat */
+    margin-right: auto;			/* Dit verdeelt de overgebleven ruimte automatisch aan de rechterkant, zodat de tekst in het midden staat */
+}
+
+#Home p {
+    margin-bottom: 50px;		/* Dit zorgt voor 50 pixels witruimte onder iedere paragraaf */
+    line-height: 1.8;			/* Dit zorgt voor extra ruimte tussen de tekstregels*/
+}
+
+#Home h2 {
+    margin-bottom: 15px;		/* Dit zorgt voor 15 pixels witruimte onder ieder tussenkopje */
+}
+
+
+h2 {
+margin-top: 25px;
+margin-bottom: 25px;
+}
+
+h1 {
+margin-bottom: 25px;
+}
+</style>
+</head>
+
+<div id="Home" class="tabcontent">
+<h2>Welkom bij de outfit generator</h2>
+<p>Elke ochtend opnieuw dezelfde vraag: Wat trek ik vandaag aan? Je hebt misschien genoeg kleding in je kast hangen, maar toch is het soms lastig om een leuke combinatie te bedenken. Je weet niet altijd welke kleuren, stijlen of kledingstukken goed bij elkaar passen. Daarom hebben wij de Outfit Generator bedacht! Onze website maakt het kiezen van een outfit een stuk makkelijker, overzichtelijker en vooral leuker. Of je nu op zoek bent naar een dagelijkse outfit, iets comfortabels voor een vrije dag of juist een outfit voor een speciale gelegenheid: met onze Outfit Generator ontdek je eenvoudig nieuwe combinaties met je eigen kleding.</p>
+
+<h2>Ontdek jouw digitale kledingkast</h2>
+<p>Begin met het vullen van jouw persoonlijke digitale kledingkast. Je kunt foto's uploaden van je eigen kledingstukken, schoenen, tassen en andere accessoires. Denk bijvoorbeeld aan broeken, shirts, truien, jassen, sneakers, sieraden en nog veel meer. Bij ieder kledingstuk kun je verschillende kenmerken toevoegen. Zo kun je aangeven welke kleur het item heeft, bij welk seizoen het past en welke stijl het uitstraalt. Denk bijvoorbeeld aan casual, sportief, chic, streetwear of minimalistisch. Door deze informatie toe te voegen, krijgt de website een duidelijker beeld van jouw kledingcollectie en kunnen er betere combinaties worden gemaakt. Op deze manier hoef je niet iedere keer opnieuw door je hele kledingkast te zoeken. Je hebt al jouw kledingstukken digitaal bij elkaar en kunt gemakkelijk zien welke mogelijkheden je allemaal hebt.</p>
+
+<h2>Bewaar jouw wensen op de verlanglijst</h2>
+<p>Naast de Outfit Generator hebben we ook een apart verlanglijst-gedeelte toegevoegd. Soms kom je online of in een winkel kledingstukken, schoenen, tassen of accessoires tegen die je heel graag zou willen hebben. Het is alleen niet altijd handig om al deze items te onthouden. Met de verlanglijst kun je jouw favoriete items op één overzichtelijke plek opslaan. Zo bouw je een persoonlijke verzameling op van producten die je in de toekomst misschien wilt aanschaffen.</p>
+
+<h2>Jouw kleding, jouw voorkeuren en jouw stijl. De Outfit Generator helpt je om er één geheel van te maken!</h2>
+</div>
+
+<script>
+function openTab(tabName, elmnt) {					/*Dit is de functie om het juiste tabblad te openen*/			
+const tabs = document.getElementsByClassName("tabcontent");		/*Dit haalt alle tabbladen met de class 'tabcontent' op*/
+for (let i = 0; i < tabs.length; i++) {					/*Dit loopt door alle tabbladen heen*/
+tabs[i].style.display = "none";						/*Dit verbergt ieder tabblad*/
+}
+
+const buttons = document.querySelectorAll("nav button");		/*Dit haalt alle knoppen uit de navigatiebalk op*/
+buttons.forEach(btn => btn.classList.remove("active"));			/*Dit verwijdert de actieve status van alle knoppen*/
+
+document.getElementById(tabName).style.display = "block";		/*Dit laat het gekozen tabblad zien*/
+elmnt.classList.add("active");						/*Dit geeft de aangeklikte knop een actieve status*/
+}
+
+document.addEventListener("DOMContentLoaded", () => {			/*Dit wacht tot de volledige html pagina is geladen*/
+document.querySelector("nav button.active").click();			/*Dit activeert automatisch het eerste actieve navigatieknopje bij het openen van de website*/
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
